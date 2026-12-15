@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: risk-gateway
+spec:
+  type: NodePort          # local kind demo; a cloud deployment would use a LoadBalancer or ingress
+  selector: {app: risk-gateway}
+  ports: [{port: 80, targetPort: 8000, nodePort: 30080}]
